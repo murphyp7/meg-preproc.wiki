@@ -44,6 +44,6 @@ For each of blink, saccade and EKG artifacts, do the following:
 7. Load all artifact matrices (blink, saccade, jump, muscle) for this block estimated during Step 1 above, and remove any trials where the time span of the trial overlaps with whatever kinds of artifact we want to be sure are not affecting the data (head movement, jump and muscle for sure; blink and saccade if we want to be extra careful, which we do especially for stimulus decoding analyses).
 8. Store clean trials for subsequent concatenation across blocks.
 * Concatenate all clean data across blocks and save.
-### **The goal of this step is to clean the data of any artifactual ICA components or residual artifacts, and segment the cleaned data into trial epochs which can then be analysed.**
+### **The goal of this step is to clean the data of any artifactual ICA components and residual artifacts, and segment the cleaned data into trial epochs which can then be analysed.**
 
 
