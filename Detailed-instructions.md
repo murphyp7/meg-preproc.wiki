@@ -9,7 +9,7 @@ Protocol for preprocessing data for ICA, identifying and removing bad components
 5. Save these artifact matrices – an example of which is _Artifacts_CMC-1_01_Block_1.mat_. (We don’t save the data here to save harddrive space.)
 **The goal of this step is solely to identify and save times of various kind of artifact. A .png file (example: _Overview_CMC-1_01_Block_1.png_) will also be saved for each block which plots channel-wise power spectra and various types of identified artifact, and so can be used to get an initial impression of data quality (needs some work in uploaded code).**
 # 2.	Run ICA on preprocessed data (_ICA_SurpriseD.m_)
-* As above, load event information for entire recording to identify block start/end points, and enter into for loop through blocks that does the following:
+* As above, load event information for entire recording to identify block start/end points, and enter into `for` loop through blocks that does the following:
 1. Load data within block bounds +/-10 seconds and downsample to 400Hz (this will straight away bring these data in line with the time stamps of the artifact matrices saved previously).
 2. Filter out 50Hz line noise.
 3. High-pass filter the data at a cutoff of 1Hz.
