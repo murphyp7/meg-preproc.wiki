@@ -7,7 +7,7 @@ Protocol for preprocessing data for ICA, identifying and removing bad components
 3. Filter out 50Hz line noise.
 4. Identify times of head motion, blink, saccade, jump, muscle and car/other artifacts, and store these in their own Nx2 matrices (column 1 = sample of artifact onset; column 2 = sample of artifact end). NB: the sample numbers in these matrices should be relative to *block segment onset* (since after downsampling, data.sampleinfo gets reset and reference to native recording time is lost) – this will be the standard time reference for all analyses.
 5. Save these artifact matrices – an example of which is _Artifacts_CMC-1_01_Block_1.mat_. (We don’t save the data here to save harddrive space.)
-**The goal of this step is solely to identify and save times of various kind of artifact. A .png file (example: _Overview_CMC-1_01_Block_1.png_) will also be saved for each block which plots channel-wise power spectra and various types of identified artifact, and so can be used to get an initial impression of data quality (needs some work in uploaded code).**
+### **The goal of this step is solely to identify and save times of various kind of artifact. A .png file (example: _Overview_CMC-1_01_Block_1.png_) will also be saved for each block which plots channel-wise power spectra and various types of identified artifact, and so can be used to get an initial impression of data quality (needs some work in uploaded code).**
 # 2.	Run ICA on preprocessed data (_ICA_SurpriseD.m_)
 * As above, load event information for entire recording to identify block start/end points, and enter into `for` loop through blocks that does the following:
 1. Load data within block bounds +/-10 seconds and downsample to 400Hz (this will straight away bring these data in line with the time stamps of the artifact matrices saved previously).
@@ -18,7 +18,7 @@ Protocol for preprocessing data for ICA, identifying and removing bad components
 6. Concatenate both the cleaned data and the new blink/saccade matrices across blocks.
 * Save the across-block concatenated data and new realigned artifact matrices together in a .mat file. Note that these will be used solely for the purpose of identifying ICA components that we want to remove – we only save them here so that we don’t need to go through the initial preprocessing steps yet another time.
 * Subject only the concatenated MEG data to ICA, and save the resulting ‘comp’ structure.
-The goal of this step is to save ICA weights and data/artifact matrices that will make it easy to identify ICA components that we want to remove.
+### **The goal of this step is to save ICA weights and data/artifact matrices that will make it easy to identify ICA components that we want to remove.**
 # 3.	Identify ICA components for removal (_identify_ICA_comps.m_)
 For each of blink, saccade and EKG artifacts, do the following:
 * Load the data and artifact matrices saved from Step 2 above.
@@ -27,7 +27,7 @@ For each of blink, saccade and EKG artifacts, do the following:
 * Average each ICA component and the relevant artifactual channel (vEOG for blinks, Y-gaze for saccades, EKG for heart beat) across trials, resulting in a single artifact-aligned average time-course for each component and for the relevant artifactual channel.
 * Compute the coherence between the trial-averaged artifactual channel and each ICA component – this coherence metric is primarily what we use to hone in on potentially artifactual components.
 * Plot the time-courses and topographies (i.e. weights) of the components with the top 25 coherence values, manually identify those that are likely artifactual, and store the numbers of these artifactual components in a separate script.
-**The goal of this step is to identify ICA components that are likely artifactual, and save their identities so we can later remove them from the data.** Note: see uploaded _ICA_blink.pdf_ and _ICA_ecg.pdf_ figures for examples of blink (ICs 7 and maybe 40) and heart-beat (ICs 37 and 35) components, respectively; see also http://www.fieldtriptoolbox.org/example/use_independent_component_analysis_ica_to_remove_eog_artifacts/ and https://mne.tools/dev/auto_tutorials/preprocessing/plot_40_artifact_correction_ica.html#sphx-glr-auto-tutorials-preprocessing-plot-40-artifact-correction-ica-py for other examples to guide your search.
+### **The goal of this step is to identify ICA components that are likely artifactual, and save their identities so we can later remove them from the data.** Note: see uploaded _ICA_blink.pdf_ and _ICA_ecg.pdf_ figures for examples of blink (ICs 7 and maybe 40) and heart-beat (ICs 37 and 35) components, respectively; see also http://www.fieldtriptoolbox.org/example/use_independent_component_analysis_ica_to_remove_eog_artifacts/ and https://mne.tools/dev/auto_tutorials/preprocessing/plot_40_artifact_correction_ica.html#sphx-glr-auto-tutorials-preprocessing-plot-40-artifact-correction-ica-py for other examples to guide your search.
 # 4.	Prepare data for trial-based analysis (_prep_trialAnalysis.m_)
 L* oad original event information for entire recording and this time, use a custom trial definition script to construct the actual trial definition matrix (i.e. each row will specify the timing of each trial). This matrix should also include other pieces of relevant information for trial identification, including session/block/trial numbers, and features of trial itself (e.g. response time, choice, etc.); these will be important for later analysis steps (especially the column corresponding to the block number of each trial, which will be used in step 4c-vi below). Example trial definition script: _trialbasedfun_surpriseD.m_.
 * Also construct a separate matrix containing the start/end points of each block +/-10 seconds (i.e. the bounds that we use for loading data in previous processing steps).
@@ -44,6 +44,6 @@ L* oad original event information for entire recording and this time, use a cust
 7. Load all artifact matrices (blink, saccade, jump, muscle) for this block estimated during Step 1 above, and remove any trials where the time span of the trial overlaps with whatever kinds of artifact we want to be sure are not affecting the data (head movement, jump and muscle for sure; blink and saccade if we want to be extra careful, which we do especially for stimulus decoding analyses).
 8. Store clean trials for subsequent concatenation across blocks.
 * Concatenate all clean data across blocks and save.
-**The goal of this step is to clean the data of any artifactual ICA components or residual artifacts, and segment the cleaned data into trial epochs which can then be analysed.**
+### **The goal of this step is to clean the data of any artifactual ICA components or residual artifacts, and segment the cleaned data into trial epochs which can then be analysed.**
 
 
