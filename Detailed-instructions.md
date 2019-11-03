@@ -1,12 +1,12 @@
 Protocol for preprocessing data for ICA, identifying and removing bad components, and segmenting data for trial-based analysis. This should be run on individual MEG recordings. Note: all code is written to work with Fieldtrip version 20160221 on Matlab version 2015b; if working with later versions some adjustments will almost certainly be required.
 # 1.	Identify artifacts (_preprocSurpriseD_artifacts.m_)
-a. Load event information for the entire recording and identify start/end points of individual blocks.
-b. Begin for loop through each block, and within this loop carry out the following steps:
-   i. Load the following data within the block bounds +/- 10 seconds: MEG sensors, head localization channels, Eyelink channels, and relevant EEG channels (e.g. scalp, EOG and EKG for surprise study). Not loading additional channels will save memory/time.
-   ii. Downsample to 400Hz.
-   iii. Filter out 50Hz line noise.
-   iv. Identify times of head motion, blink, saccade, jump, muscle and car/other artifacts, and store these in their own Nx2 matrices (column 1 = sample of artifact onset; column 2 = sample of artifact end). NB: the sample numbers in these matrices should be relative to *block segment onset* (since after downsampling, data.sampleinfo gets reset and reference to native recording time is lost) – this will be the standard time reference for all analyses.
-   v. Save these artifact matrices – an example of which is _Artifacts_CMC-1_01_Block_1.mat_. (We don’t save the data here to save harddrive space.)
+* a. Load event information for the entire recording and identify start/end points of individual blocks.
+* b. Begin for loop through each block, and within this loop carry out the following steps:
+1. i. Load the following data within the block bounds +/- 10 seconds: MEG sensors, head localization channels, Eyelink channels, and relevant EEG channels (e.g. scalp, EOG and EKG for surprise study). Not loading additional channels will save memory/time.
+2.    ii. Downsample to 400Hz.
+3.    iii. Filter out 50Hz line noise.
+4.    iv. Identify times of head motion, blink, saccade, jump, muscle and car/other artifacts, and store these in their own Nx2 matrices (column 1 = sample of artifact onset; column 2 = sample of artifact end). NB: the sample numbers in these matrices should be relative to *block segment onset* (since after downsampling, data.sampleinfo gets reset and reference to native recording time is lost) – this will be the standard time reference for all analyses.
+5.    v. Save these artifact matrices – an example of which is _Artifacts_CMC-1_01_Block_1.mat_. (We don’t save the data here to save harddrive space.)
 **The goal of this step is solely to identify and save times of various kind of artifact. A .png file (example: _Overview_CMC-1_01_Block_1.png_) will also be saved for each block which plots channel-wise power spectra and various types of identified artifact, and so can be used to get an initial impression of data quality (needs some work in uploaded code).**
 # 2.	Run ICA on preprocessed data (_ICA_SurpriseD.m_)
 a. As above, load event information for entire recording to identify block start/end points, and enter into for loop through blocks that does the following:
